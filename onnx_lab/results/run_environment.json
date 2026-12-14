@@ -1,0 +1,22 @@
+{
+  "operating_system": "Windows-10-10.0.26300-SP0",
+  "cpu": "Intel64 Family 6 Model 186 Stepping 2, GenuineIntel",
+  "cpu_count": 16,
+  "memory_gb": 31.73070526123047,
+  "gpu": "未使用（纯 CPU 推理）",
+  "gpu_memory_gb": "未使用（纯 CPU 推理）",
+  "python": "3.11.18",
+  "torch": "2.5.1+cu121",
+  "torchvision": "0.20.1+cu121",
+  "onnx": "1.18.0",
+  "onnxruntime": "1.22.1",
+  "providers": [
+    "AzureExecutionProvider",
+    "CPUExecutionProvider"
+  ],
+  "threads": {
+    "pytorch": 1,
+    "onnxruntime_intra_op": 1,
+    "onnxruntime_inter_op": 1
+  }
+}
