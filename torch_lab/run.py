@@ -19,22 +19,13 @@ from torch.ao.nn.quantized.dynamic import Linear as DynamicLinear
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT))
-from common import load_model, preprocess, SimpleCNN
+from common import dataset as test_dataset, load_model, SimpleCNN
 
 # 第一轮保持 1。后续只修改这个值，观察线程调度开销与并行计算的影响。
 THREADS = 1
 WARMUP = 20
 REPEATS = 100
 EVAL_BATCH = 32
-
-
-def test_dataset():
-    """兼容独立仓库和本地课程目录，优先使用仓库内的数据。"""
-    for data in (ROOT / "data", ROOT.parent / "data"):
-        if (data / "cifar-10-batches-py").is_dir():
-            return torchvision.datasets.CIFAR10(
-                str(data), train=False, transform=preprocess, download=False)
-    raise FileNotFoundError("请在实验三根目录执行 python prepare.py A --data")
 
 
 def build_models(folder):

@@ -24,7 +24,7 @@ python prepare.py A
 
 ## 已有结果
 
-[基准表](results/metrics.csv) 来自 Windows 11、i9-13900HX、Python 3.12.7、PyTorch 2.5.1、torchvision 0.20.1，使用 x86 后端和 CPU 单线程。小组安装脚本指定 PyTorch 2.8.0，与本次实测版本有差异。与 ONNX 比较前应在同一台电脑和统一环境中复测。
+[基准表](results/metrics.csv) 来自 Windows 11、i9-13900HX、Python 3.12.7、PyTorch 2.5.1、torchvision 0.20.1，使用 x86 后端和 CPU 单线程。四个模型的同机复测请从仓库根目录运行 `compare.py`。
 
 | 模型 | 文件字节数 | 测试集正确数 | 单张 ms | 整批 32 张 ms |
 |---|---:|---:|---:|---:|

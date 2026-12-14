@@ -121,7 +121,7 @@ ONNX：1.18.0
 ONNX Runtime：1.22.1
 ```
 
-正式提交前应在仓库规定的 `.venv` 环境中重新运行同一命令，使 Python 3.12、PyTorch 2.8.0 CPU、ONNX 1.18.0 和 ONNX Runtime 1.22.1 的版本与全组一致。不同电脑的绝对延迟只作调试，最终表格由组长在同一台电脑上复测汇总。
+正式比较使用 Python 3.12、PyTorch 2.5.1 CPU、ONNX 1.18.0 和 ONNX Runtime 1.22.1。不同电脑的绝对延迟只作调试，最终表格使用组长在同一台电脑上运行 `compare.py` 的结果。
 
 ## 8. 已生成文件
 

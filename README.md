@@ -2,7 +2,28 @@
 
 智能算法设计与实践｜方向四｜CIFAR-10 × SimpleCNN
 
-我们要验证的是，模型变小后，单张预测和批量预测分别能快多少，分类准确率又会损失多少。三人从同一份实验二权重出发，无需重训。当前为准备阶段，尚无实验三实测结论。
+三组共用实验二的 SimpleCNN 权重。比较模型大小、单张和批量推理耗时、分类准确率，无需重新训练。
+
+## 本地网页部署
+
+首次配置使用 `python prepare.py ALL`。在 Windows 上双击 `start_web.cmd`，或从仓库根目录运行 `.\.venv-all\Scripts\python.exe -s -m web_lab.deploy`。重复启动会复用已运行的网页。默认地址为 [本机网页](http://127.0.0.1:7860/)，端口被其他程序占用时会自动选择可用端口，以启动窗口显示的地址为准。在原启动窗口按 Ctrl+C 停止。仅监听本机，无需下载 CIFAR-10 即可使用仓库中的样例。
+
+Vision Lab 默认用 ONNX 静态 INT8 识别首张实景示例。上传、拖放、粘贴图片或切换模型时自动预测。选择「四模型对比」查看四个模型的首选类别与单次耗时，点开任意一行查看前三项置信度。图片左上角可切换原图和缩放后的 32 × 32 输入。原六张测试图在「全部示例」中，新增的[实景照片](web_lab/ui/photos/credits.md)仅用于演示。原有的 `web_lab.app` 仍用于独立的 PyTorch FP32 演示，两种入口请分开启动。
+
+## 同机复测
+
+在实验三根目录运行。首次配置执行 `python prepare.py ALL`，组长复测环境使用 `.venv-all`，与单个模块的开发环境 `.venv` 分开。已有复测环境可直接执行下面两行。
+
+~~~powershell
+.\.venv-all\Scripts\python.exe -s prepare.py ALL --check
+.\.venv-all\Scripts\python.exe -s compare.py
+~~~
+
+使用 Python 3.12 x64、PyTorch 2.5.1 CPU、torchvision 0.20.1、NumPy 2.2.6、Pillow 11.3.0、ONNX 1.18.0、ONNX Runtime 1.22.1、Gradio 6.33.0 和 socksio 1.0.0。优先读取本目录的 `data`，也能复用上一级的 `data`。如果尚无 CIFAR-10，请先运行 `.\.venv-all\Scripts\python.exe -s prepare.py ALL --data`。
+
+`compare.py` 重新生成 PyTorch 动态量化模型，直接加载仓库内两个 ONNX 文件。脚本用同一批输入评估四个模型，再单独检查网页预测函数的六张样例和空输入。网页仍调用 PyTorch FP32。两个误判样例用于检查输出是否可复现。
+
+每次结果写到独立的 `comparison/<时间戳>/` 下。打开 `metrics.csv` 比较四个模型，`b32_ms` 为整批 32 张的耗时。用 `classes.csv` 查看各类召回率和最常见的误判，用 `changes.csv` 查看相对 PyTorch FP32 改变的预测数、由对变错数和由错变对数。逐图预测、原始耗时、运行环境、FP32 最大绝对误差与网页样例分别保存在 `predictions.csv`、`timing.csv`、`environment.json`、`consistency.json` 与 `web.csv`。
 
 ## 三人同时开工
 

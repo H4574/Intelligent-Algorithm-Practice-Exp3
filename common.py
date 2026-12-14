@@ -50,7 +50,12 @@ def preprocess(image):
 
 def dataset(train=False, download=False):
     from torchvision.datasets import CIFAR10
-    return CIFAR10(str(ROOT / "data"), train=train, download=download, transform=preprocess)
+    data = ROOT / "data"
+    shared = ROOT.parent / "data"
+    if not (data / "cifar-10-batches-py").is_dir() and (shared / "cifar-10-batches-py").is_dir():
+        data = shared
+        download = False
+    return CIFAR10(str(data), train=train, download=download, transform=preprocess)
 
 
 def calibration_ids():

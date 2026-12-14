@@ -15,17 +15,20 @@ if sys.version_info[:2] != (3, 12) or sys.maxsize < 2**32:
     sys.exit("请使用 Python 3.12 x64")
 
 if not args.check and not args.data:
-    exe = Path(".venv/Scripts/python.exe")
+    env_dir = Path(".venv-all" if args.role == "ALL" else ".venv")
+    exe = env_dir / "Scripts/python.exe"
     if not exe.exists():
-        subprocess.check_call([sys.executable, "-m", "venv", ".venv"])
+        subprocess.check_call([sys.executable, "-m", "venv", str(env_dir)])
     pip = [str(exe), "-m", "pip"]
-    subprocess.check_call(pip + ["install", "torch==2.8.0", "torchvision==0.23.0",
+    pins = Path("requirements.txt").read_text(encoding="utf-8-sig").splitlines()
+    torch_pins = [line for line in pins if line.startswith(("torch==", "torchvision=="))]
+    subprocess.check_call(pip + ["install", *torch_pins,
                                  "--index-url", "https://download.pytorch.org/whl/cpu"])
     extra = []
     if args.role in ("B", "ALL"):
         extra.extend(["onnx==1.18.0", "onnxruntime==1.22.1"])
     if args.role in ("C", "ALL"):
-        extra.append("gradio>=6,<7")
+        extra.extend(["gradio==6.33.0", "socksio==1.0.0"])
     subprocess.check_call(pip + ["install", "-r", "requirements.txt"] + extra)
     subprocess.check_call(pip + ["check"])
     subprocess.check_call([str(exe), __file__, args.role, "--check"])

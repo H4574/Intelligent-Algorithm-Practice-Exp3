@@ -153,6 +153,10 @@ activemq-data/
 .env
 .envrc
 .venv
+.venv-all/
+/comparison/
+/gradio/
+/data/
 env/
 venv/
 ENV/
