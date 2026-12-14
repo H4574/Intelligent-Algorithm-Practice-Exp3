@@ -1,0 +1,112 @@
+{
+  "baseline": {
+    "directory": "20261214_205816_368463_t1",
+    "python": "3.12.7",
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "backend": "x86",
+    "threads": 1,
+    "interop": 1,
+    "device": "cpu",
+    "cuda_used": false,
+    "warmup": 20,
+    "repeats": 100,
+    "eval_batch": 32,
+    "timing_only": false,
+    "setup_and_timing_s": 11.461069100070745,
+    "elapsed_s": 57.65430120006204
+  },
+  "batch": {
+    "directory": "batch_20261214_223908_248628",
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "engine": "x86",
+    "threads": 1,
+    "seed": 42,
+    "sizes": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      32,
+      64,
+      128
+    ],
+    "rounds": 5,
+    "warmup_per_round": 4,
+    "repeats_per_round": 20,
+    "synthetic": false
+  },
+  "threads_initial": {
+    "directory": "threads_20261214_214407_772707",
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "backend": "x86",
+    "threads": [
+      1,
+      2,
+      4,
+      8,
+      16
+    ],
+    "rounds": 3,
+    "warmup": 20,
+    "repeats": 100,
+    "seed": 42,
+    "interop": 1,
+    "synthetic": false
+  },
+  "threads_fine": {
+    "directory": "threads_20261214_215023_442240",
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "backend": "x86",
+    "threads": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12,
+      16
+    ],
+    "rounds": 5,
+    "warmup": 20,
+    "repeats": 100,
+    "seed": 42,
+    "interop": 1,
+    "synthetic": false
+  },
+  "threads_repeat": {
+    "directory": "threads_20261214_220457_478769",
+    "torch": "2.5.1",
+    "torchvision": "0.20.1",
+    "cpu": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel",
+    "backend": "x86",
+    "threads": [
+      1,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      12,
+      16
+    ],
+    "rounds": 5,
+    "warmup": 20,
+    "repeats": 100,
+    "seed": 42,
+    "interop": 1,
+    "synthetic": false
+  },
+  "probe": "probe_20261214_222157_749143.csv"
+}
