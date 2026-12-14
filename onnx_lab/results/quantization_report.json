@@ -1,0 +1,158 @@
+{
+  "input_model": "D:\\google_download\\Intelligent-Algorithm-Practice-Exp3-main\\Intelligent-Algorithm-Practice-Exp3-main\\onnx_lab\\artifacts\\simplecnn_fp32.onnx",
+  "output_model": "D:\\google_download\\Intelligent-Algorithm-Practice-Exp3-main\\Intelligent-Algorithm-Practice-Exp3-main\\onnx_lab\\artifacts\\simplecnn_int8_qdq.onnx",
+  "input_bytes": 1429791,
+  "output_bytes": 372546,
+  "size_ratio": 0.26055976013277465,
+  "quant_format": "QDQ",
+  "activation_type": "QInt8",
+  "weight_type": "QInt8",
+  "per_channel": true,
+  "calibration_method": "MinMax",
+  "calibration": {
+    "count": 512,
+    "indices_count": 512,
+    "first_10_indices": [
+      26706,
+      30220,
+      3602,
+      42036,
+      32047,
+      24787,
+      43778,
+      23941,
+      24575,
+      36355
+    ],
+    "last_10_indices": [
+      21715,
+      30859,
+      17722,
+      20878,
+      10164,
+      18776,
+      2166,
+      20963,
+      35301,
+      35311
+    ],
+    "source": "common.dataset(train=True), common.calibration_ids()",
+    "seed": 42,
+    "skipped_validation_count": 5000,
+    "shape": [
+      512,
+      3,
+      32,
+      32
+    ],
+    "dtype": "float32",
+    "channel_min": [
+      -1.9894737005233765,
+      -1.9802875518798828,
+      -1.7068043947219849
+    ],
+    "channel_max": [
+      2.0591094493865967,
+      2.12648868560791,
+      2.115825891494751
+    ],
+    "channel_mean": [
+      0.015891028568148613,
+      0.028678085654973984,
+      0.03159090876579285
+    ],
+    "channel_std": [
+      0.9985736608505249,
+      0.9976851940155029,
+      1.0068482160568237
+    ]
+  },
+  "fp32_graph": {
+    "operator_counts": {
+      "Concat": 1,
+      "Constant": 3,
+      "Conv": 3,
+      "Gather": 1,
+      "Gemm": 2,
+      "MaxPool": 3,
+      "Relu": 4,
+      "Reshape": 1,
+      "Shape": 1,
+      "Unsqueeze": 1
+    },
+    "qdq_wrapped_compute_nodes": [],
+    "unconverted_compute_nodes": [
+      {
+        "name": "/conv1/Conv",
+        "op_type": "Conv"
+      },
+      {
+        "name": "/conv2/Conv",
+        "op_type": "Conv"
+      },
+      {
+        "name": "/conv3/Conv",
+        "op_type": "Conv"
+      },
+      {
+        "name": "/fc1/Gemm",
+        "op_type": "Gemm"
+      },
+      {
+        "name": "/fc2/Gemm",
+        "op_type": "Gemm"
+      }
+    ],
+    "quantized_weight_tensors": []
+  },
+  "qdq_graph": {
+    "operator_counts": {
+      "Concat": 1,
+      "Constant": 3,
+      "Conv": 3,
+      "DequantizeLinear": 20,
+      "Gather": 1,
+      "Gemm": 2,
+      "MaxPool": 3,
+      "QuantizeLinear": 10,
+      "Reshape": 1,
+      "Shape": 1,
+      "Unsqueeze": 1
+    },
+    "qdq_wrapped_compute_nodes": [
+      {
+        "name": "/conv1/Conv",
+        "op_type": "Conv"
+      },
+      {
+        "name": "/conv2/Conv",
+        "op_type": "Conv"
+      },
+      {
+        "name": "/conv3/Conv",
+        "op_type": "Conv"
+      },
+      {
+        "name": "/fc1/Gemm",
+        "op_type": "Gemm"
+      },
+      {
+        "name": "/fc2/Gemm",
+        "op_type": "Gemm"
+      }
+    ],
+    "unconverted_compute_nodes": [],
+    "quantized_weight_tensors": [
+      "fc1.bias_quantized",
+      "fc1.weight_quantized",
+      "fc2.bias_quantized",
+      "fc2.weight_quantized",
+      "onnx::Conv_52_quantized",
+      "onnx::Conv_53_quantized",
+      "onnx::Conv_55_quantized",
+      "onnx::Conv_56_quantized",
+      "onnx::Conv_58_quantized",
+      "onnx::Conv_59_quantized"
+    ]
+  }
+}

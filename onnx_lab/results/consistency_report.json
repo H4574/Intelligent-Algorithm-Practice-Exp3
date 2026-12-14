@@ -1,0 +1,22 @@
+{
+  "model": "D:\\google_download\\Intelligent-Algorithm-Practice-Exp3-main\\Intelligent-Algorithm-Practice-Exp3-main\\onnx_lab\\artifacts\\simplecnn_fp32.onnx",
+  "samples": 32,
+  "input_shape": [
+    32,
+    3,
+    32,
+    32
+  ],
+  "torch_output_shape": [
+    32,
+    10
+  ],
+  "ort_output_shape": [
+    32,
+    10
+  ],
+  "max_absolute_error": 7.62939453125e-06,
+  "mean_absolute_error": 1.2857490219175816e-06,
+  "top1_agreement": 1.0,
+  "top1_agreement_pct": 100.0
+}
