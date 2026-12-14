@@ -1,0 +1,3 @@
+﻿model,bytes,correct,total,top1_pct,b1_ms,b32_ms,b32_ms_per_image
+torch_fp32,1438027,8260,10000,82.6,1.39775,36.39275,1.1372734375
+torch_dynamic,649151,8265,10000,82.65,1.57805,32.75665,1.0236453125
