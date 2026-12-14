@@ -1,0 +1,32 @@
+{
+  "note": "仅用于网页演示链路的本地调试；A/B 的正式指标由组长按 README 的单线程协议复测，本文件不写入 metrics.csv。",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.12.4",
+  "torch": "2.8.0+cpu",
+  "torchvision": "0.23.0+cpu",
+  "gradio": "6.33.0",
+  "cuda_available": false,
+  "default_torch_threads": 16,
+  "model_load": {
+    "count": 10,
+    "median_ms": 5.782,
+    "min_ms": 5.3547,
+    "max_ms": 6.2988
+  },
+  "predict_default_threads": {
+    "count": 200,
+    "median_ms": 1.8269,
+    "p95_ms": 2.1491,
+    "mean_ms": 1.8583205,
+    "min_ms": 1.4895,
+    "max_ms": 3.5309
+  },
+  "predict_single_thread": {
+    "count": 200,
+    "median_ms": 1.0091,
+    "p95_ms": 1.2557,
+    "mean_ms": 1.0243775,
+    "min_ms": 0.8117,
+    "max_ms": 1.6352
+  }
+}

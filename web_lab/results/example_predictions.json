@@ -1,0 +1,149 @@
+{
+  "cases": [
+    {
+      "file": "correct_horse.png",
+      "mode": "RGB",
+      "size": [
+        32,
+        32
+      ],
+      "true_label": "马",
+      "predicted_label": "马",
+      "top3": [
+        {
+          "label": "马",
+          "probability": 0.9999961853027344
+        },
+        {
+          "label": "狗",
+          "probability": 2.2893586901773233e-06
+        },
+        {
+          "label": "鹿",
+          "probability": 1.4759277746634325e-06
+        }
+      ]
+    },
+    {
+      "file": "correct_ship.png",
+      "mode": "RGB",
+      "size": [
+        32,
+        32
+      ],
+      "true_label": "船",
+      "predicted_label": "船",
+      "top3": [
+        {
+          "label": "船",
+          "probability": 0.999998927116394
+        },
+        {
+          "label": "飞机",
+          "probability": 1.0551973446126794e-06
+        },
+        {
+          "label": "猫",
+          "probability": 3.999678099830817e-08
+        }
+      ]
+    },
+    {
+      "file": "wrong_bird_pred_airplane.png",
+      "mode": "RGB",
+      "size": [
+        32,
+        32
+      ],
+      "true_label": "鸟",
+      "predicted_label": "飞机",
+      "top3": [
+        {
+          "label": "飞机",
+          "probability": 0.990939736366272
+        },
+        {
+          "label": "鸟",
+          "probability": 0.005959747824817896
+        },
+        {
+          "label": "船",
+          "probability": 0.0030775556806474924
+        }
+      ]
+    },
+    {
+      "file": "wrong_car_pred_ship.png",
+      "mode": "RGB",
+      "size": [
+        32,
+        32
+      ],
+      "true_label": "汽车",
+      "predicted_label": "船",
+      "top3": [
+        {
+          "label": "船",
+          "probability": 0.9760416150093079
+        },
+        {
+          "label": "汽车",
+          "probability": 0.013890291564166546
+        },
+        {
+          "label": "飞机",
+          "probability": 0.007699674926698208
+        }
+      ]
+    },
+    {
+      "file": "horse_grayscale.png",
+      "mode": "L",
+      "size": [
+        32,
+        32
+      ],
+      "true_label": "马",
+      "predicted_label": "马",
+      "top3": [
+        {
+          "label": "马",
+          "probability": 0.9957555532455444
+        },
+        {
+          "label": "狗",
+          "probability": 0.0031513809226453304
+        },
+        {
+          "label": "鹿",
+          "probability": 0.000394917355151847
+        }
+      ]
+    },
+    {
+      "file": "horse_transparent.png",
+      "mode": "RGBA",
+      "size": [
+        32,
+        32
+      ],
+      "true_label": "马",
+      "predicted_label": "马",
+      "top3": [
+        {
+          "label": "马",
+          "probability": 0.9999961853027344
+        },
+        {
+          "label": "狗",
+          "probability": 2.2893586901773233e-06
+        },
+        {
+          "label": "鹿",
+          "probability": 1.4759277746634325e-06
+        }
+      ]
+    }
+  ],
+  "empty_input": {}
+}
